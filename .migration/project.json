@@ -1,0 +1,11 @@
+{
+  "sites": {
+    "arumsey-excat-monarch": {
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json",
+      "previewOrg": "aemysites",
+      "previewSite": "arumsey-excat-monarch",
+      "contentHostUrl": "https://content.da.live/aemysites/arumsey-excat-monarch/"
+    }
+  },
+  "type": "da"
+}

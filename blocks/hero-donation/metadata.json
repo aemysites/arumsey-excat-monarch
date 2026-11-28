@@ -1,0 +1,17 @@
+{
+  "variantName": "hero-donation",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + video + image"
+  },
+  "contentPattern": "Row 1: background picture (image only). Row 2: heading (h1), intro paragraph(s), and optionally the donation form as a paragraph holding a bare URL link (link text equals the URL), which renders as an iframe. Ordinary single-link paragraphs render as CTAs. Image and content may also share one row as two cells.",
+  "options": [],
+  "memberVariantIds": ["v_56d1585253c5"],
+  "usage": "Page-opening donation hero: full-bleed photo with heading, intro copy and an embedded donation form on the right (homepage, give-monthly, make-a-one-time-gift).",
+  "reuseGuidance": "Use for top-of-page donation appeals with an embedded form. Use the plain hero block for a photo and heading with no form."
+}

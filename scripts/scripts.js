@@ -10,6 +10,8 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  toClassName,
+  toCamelCase,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -143,6 +145,34 @@ function decorateButtons(main) {
 }
 
 /**
+ * Applies each section's Section Metadata table, then removes the table:
+ * `style` values become classes on the section, other keys become data attributes.
+ * @param {Element} main The main element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > .section > div > .section-metadata, :scope > .section > .section-metadata')
+    .forEach((meta) => {
+      const section = meta.closest('.section');
+      [...meta.children].forEach((row) => {
+        const [keyCell, valueCell] = row.children;
+        if (!keyCell || !valueCell) return;
+        const key = toClassName(keyCell.textContent);
+        const value = valueCell.textContent.trim();
+        if (!key || !value) return;
+        if (key === 'style') {
+          value.split(',').map((s) => toClassName(s)).filter(Boolean)
+            .forEach((style) => section.classList.add(style));
+        } else {
+          section.dataset[toCamelCase(key)] = value;
+        }
+      });
+      const wrapper = meta.parentElement;
+      meta.remove();
+      if (wrapper !== section && !wrapper.children.length) wrapper.remove();
+    });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,6 +181,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
@@ -205,6 +236,8 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   import('./consent-check.js');
+  // site tags (Google Tag Manager), live hosts only — see integrations.js
+  import('./integrations.js').then(({ default: loadIntegrations }) => loadIntegrations());
   // load anything that can be postponed to the latest here
 }
 

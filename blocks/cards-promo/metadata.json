@@ -1,0 +1,17 @@
+{
+  "variantName": "cards-promo",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link"
+  },
+  "contentPattern": "One row per card. Either one cell (optional icon picture, heading, paragraph, CTA link) or two cells (icon picture | heading, paragraph, CTA link). Each card gets a positional class cards-promo-card-N so the design pass can colour cards individually.",
+  "options": [],
+  "memberVariantIds": ["v_2a949b24718b"],
+  "usage": "Call-to-action cards with icon, centred title, description and a 'Learn More' button (Advocacy, Monthly Giving, Volunteer).",
+  "reuseGuidance": "Use for 2-4 promotional calls to action. Use cards-article for image-led article teasers and cards-icon for statistics."
+}

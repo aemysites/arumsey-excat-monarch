@@ -1,0 +1,135 @@
+/* hero-donation: full-bleed photo with heading, intro and donation form (source: ottawamission.com) */
+
+/* full-bleed: the block owns the whole section, edge to edge and top to bottom */
+main > .section > .hero-donation-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section > .hero-donation-wrapper:first-child {
+  margin-top: calc(-1 * var(--section-padding));
+}
+
+main > .section > .hero-donation-wrapper:last-child {
+  margin-bottom: calc(-1 * var(--section-padding));
+}
+
+.hero-donation {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--brand-black);
+  color: var(--brand-white);
+}
+
+/* photo: top half of the block on mobile, whole block on desktop */
+.hero-donation .hero-donation-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  line-height: 0;
+}
+
+.hero-donation .hero-donation-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-donation .hero-donation-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 20% center;
+}
+
+/* the source's mobile crop fades into the dark background under the heading */
+.hero-donation .hero-donation-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 35%, var(--brand-black) 100%);
+}
+
+.hero-donation .hero-donation-content {
+  position: relative;
+  z-index: 1;
+  padding: 262px 12.5px 48px;
+}
+
+.hero-donation h1 {
+  margin: 0 0 25.5px;
+  color: var(--brand-white);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xxl);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.hero-donation p {
+  margin: 0 0 17px;
+  color: var(--brand-white);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: 24px;
+}
+
+/* donation form: the vendor iframe is 376px max and 504px tall; reserve its box */
+.hero-donation .hero-donation-embed {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 376px;
+  min-height: 504px;
+  margin: 0 auto;
+}
+
+.hero-donation .hero-donation-embed iframe {
+  display: block;
+  width: 100%;
+  height: 504px;
+  border: 0;
+}
+
+.hero-donation.hero-donation-no-image .hero-donation-content {
+  padding-top: 48px;
+}
+
+@media (width >= 900px) {
+  .hero-donation {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hero-donation .hero-donation-media {
+    height: 100%;
+  }
+
+  .hero-donation .hero-donation-media img {
+    object-position: center;
+  }
+
+  /* source fades the photo's right side to black behind the text column */
+  .hero-donation .hero-donation-media::after {
+    background: linear-gradient(to right, transparent 62%, #000 73%);
+  }
+
+  .hero-donation .hero-donation-content {
+    box-sizing: border-box;
+    flex: 0 0 calc(min(100% - 48px, 1296px) / 3);
+    min-width: 400px;
+    margin: 86px max(24px, calc((100% - 1296px) / 2)) 86px 0;
+    padding: 0;
+  }
+
+  .hero-donation h1 {
+    text-align: center;
+  }
+
+  .hero-donation.hero-donation-no-image .hero-donation-content {
+    padding-top: 0;
+  }
+}

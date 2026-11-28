@@ -1,0 +1,118 @@
+/*
+ * cards-article: white rounded story cards (source .row.gy-3 > .col-md-6.col-xl-4 > .post.radius-20).
+ * Source .row gutters: negative block margin offset by matching list padding (net position unchanged).
+ */
+.cards-article {
+  margin: -17px -12.75px 0;
+  color: var(--brand-white);
+}
+
+.cards-article ul:has(> .cards-article-card) {
+  list-style: none;
+  margin: 0;
+  padding: 17px 12.75px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 17px 25.5px;
+}
+
+.cards-article .cards-article-card {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--brand-white);
+  color: var(--brand-black);
+}
+
+.cards-article .cards-article-card-image {
+  line-height: 0;
+}
+
+.cards-article .cards-article-card-image picture {
+  display: block;
+}
+
+.cards-article .cards-article-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.cards-article .cards-article-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+
+.cards-article .cards-article-card-body p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--brand-black);
+}
+
+main .section .cards-article .cards-article-card-body .cards-article-card-tag {
+  margin: 0 0 8.5px;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: var(--brand-blue);
+}
+
+main .section .cards-article .cards-article-card-body h3 {
+  margin: 0 0 25.5px;
+  font-family: var(--heading-font-family);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: var(--heading-line-height);
+  color: var(--brand-black);
+}
+
+.cards-article .cards-article-card-body .cards-article-card-cta {
+  margin: auto 0 0;
+}
+
+main .section .cards-article .cards-article-card-body a:any-link {
+  position: relative;
+  color: var(--brand-blue);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* source draws the "Read More" underline as a 2px bar wider than the text */
+main .section .cards-article .cards-article-card-cta a:any-link::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  right: -9px;
+  bottom: -7px;
+  height: 2px;
+  background-color: currentcolor;
+}
+
+@media (width >= 768px) {
+  .cards-article .cards-article-card {
+    flex-basis: calc((100% - 25.5px) / 2);
+  }
+}
+
+@media (width >= 900px) {
+  main .section .cards-article .cards-article-card-body h3 {
+    font-size: var(--heading-font-size-s);
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-article .cards-article-card {
+    flex-basis: calc((100% - 51px) / 3);
+  }
+}

@@ -1,0 +1,144 @@
+/* columns-feature: rounded 4:3 photo beside heading, copy and a pill CTA.
+ * Values from ottawamission.com computed styles (root font 17px: Bootstrap
+ * gy-3 = 16px, gx-lg-5 / mt-lg-5 = 51px, p-4 = 34px).
+ * Section colors (white / brand-blue / yellow-green) come from section styles in styles.css. */
+
+.columns-feature .columns-feature-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.columns-feature .columns-feature-row + .columns-feature-row {
+  margin-top: 48px;
+}
+
+.columns-feature .columns-feature-image {
+  line-height: 0;
+}
+
+.columns-feature .columns-feature-image picture {
+  display: block;
+}
+
+.columns-feature .columns-feature-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 30px;
+}
+
+.columns-feature .columns-feature-content h2,
+.columns-feature .columns-feature-content h3 {
+  margin: 0 0 17px;
+  color: var(--brand-blue);
+  text-align: center;
+}
+
+.columns-feature .columns-feature-content p {
+  margin: 0 0 17px;
+}
+
+.columns-feature .columns-feature-content p.columns-feature-cta {
+  text-align: center;
+}
+
+/* overlapping-card: white card (eyebrow, h3, copy, CTA) overlapping a 16:9 photo */
+.columns-feature.overlapping-card .columns-feature-row {
+  gap: 0;
+  border-radius: 30px;
+  overflow: hidden;
+  background-color: var(--brand-white);
+  color: var(--brand-black);
+}
+
+.columns-feature.overlapping-card .columns-feature-image {
+  order: 0;
+}
+
+.columns-feature.overlapping-card .columns-feature-content {
+  order: 1;
+  padding: 34px;
+  text-align: center;
+}
+
+.columns-feature.overlapping-card .columns-feature-image img {
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.columns-feature.overlapping-card .columns-feature-content h3 {
+  font-size: var(--heading-font-size-s);
+}
+
+.columns-feature .columns-feature-content p.columns-feature-eyebrow {
+  color: var(--brand-blue);
+  text-align: center;
+}
+
+.columns-feature.overlapping-card .columns-feature-content p.columns-feature-cta {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .columns-feature .columns-feature-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 51px;
+  }
+
+  .columns-feature .columns-feature-row > div {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .columns-feature .columns-feature-content h2,
+  .columns-feature .columns-feature-content h3,
+  .columns-feature .columns-feature-content p.columns-feature-eyebrow,
+  .columns-feature .columns-feature-content p.columns-feature-cta {
+    text-align: left;
+  }
+
+  .columns-feature.overlapping-card .columns-feature-row {
+    align-items: stretch;
+    gap: 0;
+    border-radius: 0;
+    overflow: visible;
+    background-color: transparent;
+  }
+
+  .columns-feature.overlapping-card .columns-feature-content {
+    position: relative;
+    z-index: 2;
+    order: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc(50% + 51px);
+    box-sizing: border-box;
+    margin: 0 -51px 51px 0;
+    border-radius: 30px;
+    padding: 34px 85px 34px 34px;
+    background-color: var(--brand-white);
+    text-align: left;
+  }
+
+  .columns-feature.overlapping-card .columns-feature-image {
+    order: 1;
+    flex: 0 0 50%;
+    margin-top: 51px;
+  }
+
+  .columns-feature.overlapping-card .columns-feature-image img {
+    border-radius: 30px;
+  }
+
+  .columns-feature.overlapping-card .columns-feature-content h3 {
+    font-size: var(--heading-font-size-l);
+  }
+
+  .columns-feature.overlapping-card .columns-feature-content p.columns-feature-cta {
+    margin-top: auto;
+  }
+}

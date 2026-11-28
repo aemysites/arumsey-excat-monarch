@@ -1,0 +1,17 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading"
+  },
+  "contentPattern": "One row per card. Cell 1: background photo and/or icon picture (image only; an SVG or the second picture becomes the centred icon overlay). Cell 2: heading (the statistic, e.g. 3,352) and a short description paragraph.",
+  "options": [],
+  "memberVariantIds": ["v_87e9002ed2ef"],
+  "usage": "Impact statistic cards: photo strip with a white icon overlay, a large number and a label (meals served, people sheltered, people housed).",
+  "reuseGuidance": "Use for short value/statistic tiles with an icon. Use cards-article for article teasers and cards-promo for CTA cards."
+}

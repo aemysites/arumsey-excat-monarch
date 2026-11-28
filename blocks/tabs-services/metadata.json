@@ -1,0 +1,17 @@
+{
+  "variantName": "tabs-services",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button + heading + text + link + image"
+  },
+  "contentPattern": "One row per tab. Cell 1: tab label (plain text). Cell 2: panel content (heading, paragraph, CTA link). Cell 3 (optional): panel image. A panel cell holding only a link to a /fragments/... page loads that fragment as the panel content (for panels that need their own blocks).",
+  "options": [],
+  "memberVariantIds": ["v_432ab84ceeba"],
+  "usage": "Pill-button tab list switching between service panels (Food Programs, Emergency Shelter, Housing Services, ...), each panel a coloured content box beside a photo.",
+  "reuseGuidance": "Use when several programs/services share one slot and the user picks one. Use columns-feature for a single static image-and-text row."
+}

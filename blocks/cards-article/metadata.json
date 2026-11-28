@@ -1,0 +1,17 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text + link"
+  },
+  "contentPattern": "One row per article. Cell 1: article image (picture only). Cell 2: category tag paragraph (e.g. 'Our Stories'), heading with the article title, and a 'Read More' link paragraph.",
+  "options": [],
+  "memberVariantIds": ["v_ae0a9530868b"],
+  "usage": "Story/news teaser grid linking to article pages (homepage latest stories, stories listing, impact reports).",
+  "reuseGuidance": "Use for lists of articles or reports. Use cards-promo for CTA cards without photos."
+}

@@ -1,0 +1,162 @@
+/* cards-promo: source .call-to-action cards (ottawamission.com "Get Involved").
+   Source Bootstrap row: negative row margins balanced by column gutters (net zero shift). */
+.cards-promo {
+  margin: -17px calc(-1 * var(--content-gutter)) 0;
+  color: #000;
+}
+
+.cards-promo ul:has(> .cards-promo-card) {
+  list-style: none;
+  margin: 0;
+  padding: 17px var(--content-gutter) 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 17px 25.5px;
+}
+
+.cards-promo .cards-promo-card {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  border-radius: 30px;
+  background-color: var(--brand-yellow-green);
+  color: #000;
+}
+
+.cards-promo .cards-promo-card-2 {
+  background-color: var(--brand-black);
+  color: var(--brand-white);
+}
+
+.cards-promo .cards-promo-card-3 {
+  background-color: var(--brand-blue);
+  color: var(--brand-white);
+}
+
+.cards-promo .cards-promo-card-icon {
+  margin: 0;
+  line-height: 0;
+  text-align: center;
+}
+
+.cards-promo .cards-promo-card-icon picture {
+  display: inline-block;
+}
+
+/* source SVG icons are inline and recoloured per card: black on yellow, white on dark/blue */
+.cards-promo .cards-promo-card-icon img {
+  display: block;
+  width: 50px;
+  height: auto;
+  filter: brightness(0);
+}
+
+.cards-promo .cards-promo-card-2 .cards-promo-card-icon img,
+.cards-promo .cards-promo-card-3 .cards-promo-card-icon img {
+  filter: brightness(0) invert(1);
+}
+
+.cards-promo .cards-promo-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-promo .cards-promo-card h3 {
+  margin: 17px 0;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xs);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  color: inherit;
+}
+
+.cards-promo .cards-promo-card p {
+  margin: 0 0 17px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: start;
+  color: inherit;
+}
+
+.cards-promo .cards-promo-card p.cards-promo-card-cta {
+  margin: 0;
+  text-align: center;
+}
+
+main .cards-promo .cards-promo-card-cta a:any-link {
+  box-sizing: border-box;
+  display: inline-block;
+  padding: var(--button-padding);
+  border: 2px solid var(--brand-black);
+  border-radius: var(--button-radius);
+  background-color: transparent;
+  color: var(--brand-black);
+  font-family: var(--body-font-family);
+  font-size: var(--button-font-size);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+main .cards-promo .cards-promo-card-cta a:any-link:hover,
+main .cards-promo .cards-promo-card-cta a:any-link:focus-visible {
+  background-color: var(--brand-black);
+  color: var(--brand-white);
+  text-decoration: none;
+}
+
+main .cards-promo .cards-promo-card-2 .cards-promo-card-cta a:any-link,
+main .cards-promo .cards-promo-card-3 .cards-promo-card-cta a:any-link {
+  border-color: var(--brand-white);
+  color: var(--brand-white);
+}
+
+main .cards-promo .cards-promo-card-2 .cards-promo-card-cta a:any-link:hover,
+main .cards-promo .cards-promo-card-2 .cards-promo-card-cta a:any-link:focus-visible {
+  background-color: var(--brand-white);
+  color: var(--brand-black);
+}
+
+main .cards-promo .cards-promo-card-3 .cards-promo-card-cta a:any-link:hover,
+main .cards-promo .cards-promo-card-3 .cards-promo-card-cta a:any-link:focus-visible {
+  background-color: var(--brand-white);
+  color: var(--brand-blue);
+}
+
+/* source row-cols-md-2 */
+@media (width >= 768px) {
+  .cards-promo {
+    margin-top: -25.5px;
+  }
+
+  .cards-promo ul:has(> .cards-promo-card) {
+    padding-top: 25.5px;
+    gap: 25.5px;
+  }
+
+  .cards-promo .cards-promo-card {
+    flex-basis: calc((100% - 25.5px) / 2);
+  }
+}
+
+/* source h4 scale: 31.25px from the desktop heading tokens */
+@media (width >= 900px) {
+  .cards-promo .cards-promo-card h3 {
+    font-size: var(--heading-font-size-m);
+  }
+}
+
+/* source row-cols-xl-3 */
+@media (width >= 1200px) {
+  .cards-promo .cards-promo-card {
+    flex-basis: calc((100% - 51px) / 3);
+  }
+}

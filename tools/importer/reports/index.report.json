@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://ottawamission.com/",
+  "path": "index",
+  "timestamp": "2026-11-27T21:30:06.366Z",
+  "title": "The Ottawa Mission - More than a shelter",
+  "template": "landing-page",
+  "blocks": [
+    "hero-donation",
+    "columns-feature",
+    "columns-feature",
+    "tabs-services",
+    "cards-promo",
+    "cards-icon",
+    "cards-article"
+  ],
+  "importScript": "778ecef9afb6"
+}

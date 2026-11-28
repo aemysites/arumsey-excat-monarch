@@ -1,273 +1,804 @@
-/* header and nav layout */
+/* Header — mobile first. 900px: top utility bar + CTAs in the main row. 1200px: inline menu. */
 header .nav-wrapper {
-  background-color: var(--background-color);
-  width: 100%;
-  z-index: 2;
-  position: fixed;
+  --nav-blue: #0060ac;
+  --nav-black: #1a1a1a;
+  --nav-yellow: #dfd337;
+  --nav-label-yellow: #ede144;
+  --nav-gutter: 25.5px;
+  --nav-main-height: 82px;
+  --nav-drawer-top: 82px;
+  --nav-chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  --nav-search: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%23000' stroke-width='2.4'/%3e%3cpath d='m15.5 15.5 5 5' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3e%3c/svg%3e");
+
+  position: relative;
+  background-color: #fff;
+  font-family: Roboto, var(--body-font-family);
+  color: var(--nav-black);
 }
 
 header nav {
-  box-sizing: border-box;
-  display: grid;
-  grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
-  align-items: center;
-  gap: 0 24px;
-  margin: auto;
-  max-width: 1248px;
-  height: var(--nav-height);
-  padding: 0 24px;
-  font-family: var(--body-font-family);
+  position: relative;
+  font-size: 16px;
+  line-height: 24px;
 }
 
-header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
-  overflow-y: auto;
-  min-height: 100dvh;
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-@media (width >= 900px) {
-  header .nav-wrapper {
-    position: relative;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
+:where(header nav) a:any-link {
+  color: inherit;
+  text-decoration: none;
 }
 
 header nav p {
   margin: 0;
-  line-height: 1;
 }
 
-header nav a:any-link {
-  color: currentcolor;
+header nav button {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
 }
 
-/* hamburger */
-header nav .nav-hamburger {
-  grid-area: hamburger;
-  height: 22px;
+header .nav-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* pill buttons from <strong><a> in the fragment */
+header nav :where(.nav-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 14.875px 21.25px;
+  border: 2px solid currentcolor;
+  border-radius: 50px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 17px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* ---------- utility bar (tablet and up) ---------- */
+header .nav-utility {
+  display: none;
+}
+
+/* ---------- main row ---------- */
+header .nav-main {
   display: flex;
   align-items: center;
-}
-
-header nav .nav-hamburger button {
-  height: 22px;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background-color: var(--background-color);
-  color: inherit;
-  overflow: initial;
-  text-overflow: initial;
-  white-space: initial;
-}
-
-header nav .nav-hamburger-icon,
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
+  gap: 16px;
   box-sizing: border-box;
-  display: block;
-  position: relative;
-  width: 20px;
+  height: var(--nav-main-height);
+  padding: 0 var(--nav-gutter);
 }
 
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
-  content: '';
-  position: absolute;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon,
-header nav[aria-expanded='false'] .nav-hamburger-icon::before,
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  height: 2px;
-  border-radius: 2px;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::before {
-  top: -6px;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  top: 6px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 22px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::before,
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: 3px;
-  left: 1px;
-  transform: rotate(45deg);
-  transform-origin: 2px 1px;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: unset;
-  bottom: 3px;
-  transform: rotate(-45deg);
-}
-
-@media (width >= 900px) {
-  header nav .nav-hamburger {
-    display: none;
-    visibility: hidden;
-  }
-}
-
-/* brand */
 header .nav-brand {
-  grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
-  line-height: 1;
+  flex: 0 0 auto;
 }
 
-header nav .nav-brand img {
-  width: 128px;
+header .nav-brand :where(a) {
+  display: block;
+  line-height: 0;
+}
+
+header .nav-brand img {
+  width: 74px;
   height: auto;
 }
 
-/* sections */
-header nav .nav-sections {
-  grid-area: sections;
-  flex: 1 1 auto;
+header .nav-main > :where(.nav-tools) {
   display: none;
-  visibility: hidden;
 }
 
-header nav[aria-expanded='true'] .nav-sections {
-  display: block;
-  visibility: visible;
-  align-self: start;
+header .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-left: auto;
 }
 
-header nav .nav-sections ul {
-  list-style: none;
-  padding-left: 0;
-  font-size: var(--body-font-size-s);
+header .nav-icon-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: var(--nav-black);
 }
 
-header nav .nav-sections ul > li {
-  font-weight: 500;
+header .nav-icon-link img {
+  width: 46px;
+  height: auto;
+  filter: brightness(0) invert(1);
 }
 
-header nav .nav-sections .nav-drop > button {
-  all: unset;
-  display: inline-block;
+/* hamburger: "Menu" label over three bars that morph into a cross */
+header .nav-hamburger-btn {
   position: relative;
-  padding-right: 16px;
-  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 66px;
+  height: 48px;
+  padding-top: 4px;
+  border: 2px solid var(--nav-black);
+  border-radius: 8px;
+  color: var(--nav-black);
 }
 
-header nav .nav-sections .nav-drop > button::after {
-  content: '';
+header .nav-hamburger-label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+header .nav-hamburger-icon,
+header .nav-hamburger-icon::before,
+header .nav-hamburger-icon::after {
+  display: block;
+  width: 23px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentcolor;
+  transition: transform 0.2s ease, top 0.2s ease, background-color 0.2s ease;
+}
+
+header .nav-hamburger-icon {
+  position: relative;
+  margin-top: 10px;
+}
+
+header .nav-hamburger-icon::before,
+header .nav-hamburger-icon::after {
+  content: "";
   position: absolute;
-  top: 0.5em;
-  right: 2px;
-  transform: rotate(135deg);
-  width: 6px;
-  height: 6px;
-  border: 2px solid currentcolor;
-  border-radius: 0 1px 0 0;
-  border-width: 2px 2px 0 0;
+  left: 0;
 }
 
-header nav .nav-sections .nav-drop > button[aria-expanded='true']::after {
-  top: unset;
-  bottom: 0.5em;
-  transform: rotate(315deg);
+header .nav-hamburger-icon::before {
+  top: -7px;
 }
 
-header nav .nav-sections .nav-drop > button:focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: 2px;
+header .nav-hamburger-icon::after {
+  top: 7px;
 }
 
-header nav .nav-sections ul > li > ul {
-  margin-top: 0;
+header .nav-hamburger-btn[aria-expanded="true"] .nav-hamburger-icon {
+  background-color: transparent;
 }
 
-header nav .nav-sections ul > li > ul > li {
-  font-weight: 400;
+header .nav-hamburger-btn[aria-expanded="true"] .nav-hamburger-icon::before {
+  top: 0;
+  transform: rotate(45deg);
 }
 
-header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
+header .nav-hamburger-btn[aria-expanded="true"] .nav-hamburger-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* ---------- mobile drawer (the sections) ---------- */
+header .nav-sections {
   display: none;
 }
 
+header nav[aria-expanded="true"] .nav-sections {
+  position: fixed;
+  inset: var(--nav-drawer-top) 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 26px var(--nav-gutter) 60px;
+  overflow-y: auto;
+  background-color: var(--nav-blue);
+  color: #fff;
+}
+
+body.nav-open {
+  overflow-y: hidden;
+}
+
+header .nav-drawer-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+header .nav-drawer-top .nav-utility-lang {
+  font-weight: 700;
+}
+
+header .nav-drawer-top :where(.nav-button) {
+  width: 100%;
+}
+
+header .nav-sections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+header .nav-drop-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  line-height: 36px;
+  color: #fff;
+}
+
+header .nav-drop-trigger::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background-color: currentcolor;
+  mask: var(--nav-chevron) center / contain no-repeat;
+  transform: rotate(-90deg);
+}
+
+header .nav-panel {
+  display: none;
+}
+
+header .nav-back {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+  font-size: 24px;
+  line-height: 36px;
+  color: #fff;
+}
+
+header .nav-back::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background-color: currentcolor;
+  mask: var(--nav-chevron) center / contain no-repeat;
+  transform: rotate(90deg);
+}
+
+/* drilled into one section: only its panel shows */
+header .nav-sections.is-drilled > :not(.nav-sections-list),
+header .nav-sections.is-drilled .nav-drop:not(:has(> [aria-expanded="true"])) {
+  display: none;
+}
+
+header .nav-sections.is-drilled .nav-drop > .nav-drop-trigger {
+  display: none;
+}
+
+header .nav-sections.is-drilled .nav-drop > [aria-expanded="true"] + .nav-panel {
+  display: block;
+}
+
+header .nav-panel-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+header .nav-group-label {
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--nav-label-yellow);
+  color: var(--nav-label-yellow);
+  font-weight: 700;
+}
+
+header .nav-panel ul {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+header .nav-panel :where(li a:not(.nav-button)) {
+  font-size: 24px;
+  line-height: 36px;
+  color: #fff;
+}
+
+header .nav-panel :where(li a:not(.nav-button)):hover {
+  text-decoration: underline;
+  color: var(--nav-label-yellow);
+}
+
+header .nav-panel :where(.nav-button) {
+  margin-top: 4px;
+  color: #fff;
+}
+
+header .nav-panel :where(.nav-button):hover {
+  background-color: #fff;
+  border-color: #fff;
+  color: var(--nav-blue);
+}
+
+/* drawer CTAs: Get Help (white) + Donate Now (yellow) */
+header .nav-drawer-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+header .nav-drawer-search {
+  display: flex;
+}
+
+header .nav-drawer-search input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 50px 0 0 50px;
+  font: inherit;
+}
+
+header .nav-search-submit {
+  width: 64px;
+  border-radius: 0 50px 50px 0;
+  background-color: var(--nav-black);
+}
+
+header .nav-search-submit::after {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  background-color: #fff;
+  mask: var(--nav-search) center / contain no-repeat;
+}
+
+/* ---------- tools (CTA buttons) ---------- */
+header :where(.nav-tools) {
+  display: flex;
+  align-items: stretch;
+}
+
+header .nav-tool {
+  position: relative;
+  display: flex;
+}
+
+header .nav-split-link,
+header .nav-split-toggle {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border: 2px solid var(--nav-blue);
+  background-color: var(--nav-blue);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 17px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+header .nav-split-link {
+  padding: 14.875px 31.45px;
+  border-radius: 50px 0 0 50px;
+}
+
+header .nav-split-toggle {
+  justify-content: center;
+  width: 64.5px;
+  margin-left: 2px;
+  border-radius: 0 20px 20px 0;
+}
+
+header .nav-split-toggle::after {
+  content: "";
+  width: 18px;
+  height: 13px;
+  background-color: currentcolor;
+  mask: var(--nav-chevron) center / contain no-repeat;
+  transition: transform 0.2s;
+}
+
+header .nav-split-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+header .nav-split-link:hover,
+header .nav-split-toggle:hover {
+  background-color: #fff;
+  color: var(--nav-blue);
+}
+
+header :where(.nav-tools .nav-tool) > .nav-button {
+  border-color: var(--nav-yellow);
+  background-color: var(--nav-yellow);
+  color: var(--nav-black);
+}
+
+header :where(.nav-tools .nav-tool) > .nav-button:hover {
+  border-color: var(--nav-blue);
+  background-color: #fff;
+  color: var(--nav-blue);
+}
+
+header .nav-tool-panel {
+  display: none;
+}
+
+header .nav-split-toggle[aria-expanded="true"] + .nav-tool-panel {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 30;
+  display: block;
+  box-sizing: border-box;
+  width: min(432px, calc(100vw - 2 * var(--nav-gutter)));
+  padding: 25.5px;
+  border-radius: 30px 0 30px 30px;
+  background-color: var(--nav-blue);
+  color: #fff;
+}
+
+header .nav-tool-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+header .nav-tool-panel-list > li:first-child {
+  color: var(--nav-label-yellow);
+  font-weight: 700;
+}
+
+header .nav-tool-panel-list > li:nth-child(2),
+header .nav-tool-panel-list > li:nth-child(4) {
+  font-size: 20px;
+  line-height: 30px;
+}
+
+header .nav-tool-panel-list a:not(.nav-button) {
+  text-decoration: underline;
+}
+
+header .nav-tool-panel-list .nav-button {
+  font-size: 20px;
+  color: #fff;
+}
+
+header .nav-tool-panel-list .nav-button:hover {
+  background-color: #fff;
+  color: var(--nav-blue);
+}
+
+/* drawer copy of the tools: white Get Help, yellow Donate, full width */
+header .nav-drawer-tools .nav-tool {
+  width: 100%;
+}
+
+header .nav-drawer-tools .nav-split-link {
+  flex: 1;
+  justify-content: center;
+  border-color: #fff;
+  background-color: #fff;
+  color: var(--nav-blue);
+}
+
+header .nav-drawer-tools .nav-split-toggle {
+  border-color: #fff;
+  background-color: #fff;
+  color: var(--nav-blue);
+}
+
+header .nav-drawer-tools .nav-tool > .nav-button {
+  width: 100%;
+}
+
+header .nav-drawer-tools .nav-split-toggle[aria-expanded="true"] + .nav-tool-panel {
+  position: static;
+  width: 100%;
+  margin-top: 8px;
+  background-color: #fff;
+  color: var(--nav-black);
+}
+
+/* bottom CTA bar (mobile only) */
+header .nav-bottom-bar {
+  display: flex;
+}
+
+header .nav-bottom-bar .nav-tool {
+  flex: 1 1 50%;
+}
+
+header .nav-bottom-bar .nav-tool > .nav-button,
+header .nav-bottom-bar .nav-split-link,
+header .nav-bottom-bar .nav-split-toggle {
+  width: 100%;
+  min-height: 51px;
+  border-radius: 0;
+}
+
+header .nav-bottom-bar .nav-split-link {
+  justify-content: center;
+  padding-inline: 12px;
+}
+
+header .nav-bottom-bar .nav-split-toggle {
+  flex: 0 0 51px;
+  width: 51px;
+  margin-left: 0;
+  border-left-color: #fff;
+}
+
+header .nav-bottom-bar .nav-split-toggle[aria-expanded="true"] + .nav-tool-panel {
+  top: 100%;
+  border-radius: 0 0 0 30px;
+}
+
+/* search dialog */
+header .nav-search-dialog {
+  width: min(720px, calc(100vw - 40px));
+  padding: 60px 30px 40px;
+  border: 0;
+  border-radius: 18px;
+  background-color: var(--nav-blue);
+}
+
+header .nav-search-dialog::backdrop {
+  background-color: rgb(0 0 0 / 60%);
+}
+
+header .nav-search-dialog form {
+  display: flex;
+}
+
+header .nav-search-dialog input {
+  flex: 1;
+  height: 54px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 50px 0 0 50px;
+  font: inherit;
+}
+
+header .nav-search-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+}
+
+header .nav-search-close::before,
+header .nav-search-close::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 4px;
+  width: 24px;
+  height: 2px;
+  background-color: currentcolor;
+  transform: rotate(45deg);
+}
+
+header .nav-search-close::after {
+  transform: rotate(-45deg);
+}
+
+/* ---------- tablet: top bar, CTAs in the main row ---------- */
 @media (width >= 900px) {
-  header nav .nav-sections {
-    display: block;
-    visibility: visible;
-    white-space: nowrap;
+  header .nav-wrapper {
+    --nav-main-height: 119px;
+    --nav-drawer-top: 176px;
   }
 
-  header nav .nav-sections ul {
+  header .nav-utility {
+    display: block;
+    padding: 23px var(--nav-gutter) 0;
+  }
+
+  header .nav-utility-list {
     display: flex;
-    gap: 24px;
-    margin: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    height: 33.75px;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
-    position: relative;
+  header .nav-utility-list > li {
+    display: flex;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
-    display: none;
-    position: relative;
+  header .nav-utility-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6.375px 21.25px;
+    border: 2px solid var(--nav-black);
+    border-radius: 50px;
+    background-color: var(--nav-black);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 17px;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > button[aria-expanded='true'] + ul {
+  header .nav-utility-pill img {
+    width: 20px;
+    height: 13px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  header .nav-utility-lang {
+    padding: 2.4px 11.24px;
+    border: 2px solid var(--nav-black);
+    border-radius: 50px;
+    font-weight: 700;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  header .nav-utility-lang:hover {
+    background-color: var(--nav-black);
+    color: #fff;
+  }
+
+  header .nav-search-toggle {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--nav-black);
+    border-radius: 50px;
+  }
+
+  header .nav-search-toggle::after {
+    content: "";
     display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
-    white-space: initial;
+    width: 18px;
+    height: 18px;
+    margin: auto;
+    background-color: var(--nav-black);
+    mask: var(--nav-search) center / contain no-repeat;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+  header .nav-brand img {
+    width: 163px;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
+  header .nav-main > :where(.nav-tools) {
+    display: flex;
+    gap: 17px;
+    margin-left: auto;
+  }
+
+  header .nav-actions {
+    margin-left: 0;
+  }
+
+  header .nav-icon-link,
+  header .nav-bottom-bar,
+  header .nav-drawer-top,
+  header .nav-drawer-tools {
+    display: none;
+  }
+
+  header .nav-tool-panel-list > li:first-child {
+    color: var(--nav-label-yellow);
   }
 }
 
-/* tools */
-header nav .nav-tools {
-  grid-area: tools;
+/* ---------- desktop: inline menu with dropdown panels ---------- */
+@media (width >= 1200px) {
+  header .nav-hamburger,
+  header .nav-drawer-search,
+  header .nav-back {
+    display: none;
+  }
+
+  header .nav-sections,
+  header nav[aria-expanded="true"] .nav-sections {
+    position: static;
+    display: block;
+    padding: 0;
+    margin-left: 77px;
+    overflow: visible;
+    background: none;
+    color: var(--nav-black);
+  }
+
+  header .nav-sections-list {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  header .nav-drop-trigger {
+    gap: 18px;
+    padding: 37.825px 6.9px;
+    border-radius: 8px 8px 0 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 17px;
+    color: var(--nav-black);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  header .nav-drop-trigger::after {
+    transform: none;
+    transition: transform 0.2s;
+  }
+
+  header .nav-drop-trigger:hover,
+  header .nav-drop-trigger[aria-expanded="true"] {
+    background-color: var(--nav-blue);
+    color: #fff;
+  }
+
+  header .nav-drop-trigger[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+  }
+
+  header .nav-drop > .nav-drop-trigger[aria-expanded="true"] + .nav-panel {
+    position: absolute;
+    top: calc(var(--nav-drawer-top));
+    left: var(--nav-gutter);
+    right: var(--nav-gutter);
+    z-index: 10;
+    display: block;
+    box-sizing: border-box;
+    padding: 50px;
+    border-radius: 18px;
+    background-color: var(--nav-blue);
+    color: #fff;
+    animation: none;
+  }
+
+  header .nav-panel-groups {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 51px;
+  }
+
+  header .nav-group-label {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  header .nav-group-wide ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px 51px;
+  }
+
+  header .nav-group-wide li:has(.nav-button) {
+    grid-column: 2;
+  }
+
+  header .nav-panel .nav-button {
+    justify-self: start;
+    margin-top: 0;
+  }
+
+  header .nav-panel ul.nav-panel-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 430px));
+    gap: 17px 0;
+  }
 }

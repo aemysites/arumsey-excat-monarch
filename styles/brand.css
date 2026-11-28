@@ -1,0 +1,59 @@
+/* Brand tokens for The Ottawa Mission, extracted from https://ottawamission.com/ (migration-work/brand.json) */
+:root {
+  /* brand palette */
+  --brand-blue: #0060ac;
+  --brand-blue-light: #0080c5;
+  --brand-black: #1a1a1a;
+  --brand-yellow-green: #dfd337;
+  --brand-label-yellow: #ede144;
+  --brand-white: #fff;
+
+  /* colors */
+  --background-color: #fff;
+  --light-color: #f4f4f4;
+  --dark-color: var(--brand-black);
+  --text-color: #000;
+  --link-color: var(--brand-blue);
+  --link-hover-color: var(--brand-blue);
+
+  /* fonts */
+  --body-font-family: roboto, roboto-fallback, sans-serif;
+  --heading-font-family: "Roboto Slab", roboto-slab-fallback, serif;
+
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 15px;
+  --body-font-size-xs: 14px;
+  --body-line-height: 1.5;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 39.06px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 25px;
+  --heading-font-size-m: 22px;
+  --heading-font-size-s: 20px;
+  --heading-font-size-xs: 18px;
+  --heading-line-height: 1.2;
+
+  /* buttons */
+  --button-font-size: 17px;
+  --button-padding: 14.875px 21.25px;
+  --button-radius: 50px;
+
+  /* layout */
+  --section-padding: 48px;
+  --content-max-width: 1320px;
+  --content-gutter: 12.75px;
+  --default-content-max-width: 650px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --heading-font-size-xxl: 61.04px;
+    --heading-font-size-xl: 48.83px;
+    --heading-font-size-l: 39.06px;
+    --heading-font-size-m: 31.25px;
+    --heading-font-size-s: 25px;
+    --heading-font-size-xs: 20px;
+  }
+}

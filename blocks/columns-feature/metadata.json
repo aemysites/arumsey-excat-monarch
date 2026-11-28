@@ -1,0 +1,17 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link + image"
+  },
+  "contentPattern": "One row per feature. Two cells: an image cell (picture only) and a content cell (heading, one or more paragraphs, a CTA link). The image may be on either side; its cell order sets the desktop layout.",
+  "options": [],
+  "memberVariantIds": ["v_165ac5542d25"],
+  "usage": "Image-and-text feature row, e.g. the Giving Tuesday 'Double your Impact' promotion on the homepage.",
+  "reuseGuidance": "Use for a single large image beside a heading, body copy and a button. Use cards-* blocks for repeated items in a grid."
+}
